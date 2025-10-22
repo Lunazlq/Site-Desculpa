@@ -1,0 +1,81 @@
+<!doctype html>
+</select>
+
+
+<label>Mensagem (você pode editar)</label>
+<textarea name="mensagem" id="mensagem" rows="5">Oi {{""}} — eu sinto muito pelo que aconteceu. Não queria te magoar. 🙏</textarea>
+
+
+<label>Adicionar imagem (opcional)</label>
+<input type="file" name="imagem" id="imagem" accept="image/*" />
+
+
+<div id="previewBox" style="display:none;">
+<p>Pré-visualização da imagem:</p>
+<img id="previewImg" src="#" alt="Pré-visualização" />
+</div>
+
+
+<div class="actions">
+<button type="submit">Enviar pedido de desculpas</button>
+<button type="button" id="previewBtn">Ver pré-visualização</button>
+</div>
+</form>
+
+
+<section id="livePreview">
+<h2>Prévia rápida</h2>
+<div class="previewCard">
+<h3 id="pvNome">—</h3>
+<p id="pvMensagem">Escreva sua mensagem para ver aqui.</p>
+<img id="pvImage" src="" alt="" style="display:none;"/>
+</div>
+</section>
+</main>
+
+
+<script>
+const nomeInput = document.querySelector('input[name="nome"]')
+const mensagemInput = document.querySelector('textarea[name="mensagem"]')
+const imagemInput = document.querySelector('input[name="imagem"]')
+
+
+const pvNome = document.getElementById('pvNome')
+const pvMensagem = document.getElementById('pvMensagem')
+const pvImage = document.getElementById('pvImage')
+
+
+function updatePreview() {
+pvNome.textContent = nomeInput.value || 'Para quem você quer pedir desculpas'
+pvMensagem.textContent = mensagemInput.value || 'Escreva sua mensagem para ver aqui.'
+}
+
+
+nomeInput.addEventListener('input', updatePreview)
+mensagemInput.addEventListener('input', updatePreview)
+
+
+document.getElementById('previewBtn').addEventListener('click', () => {
+updatePreview()
+const file = imagemInput.files[0]
+if (file) {
+const reader = new FileReader()
+reader.onload = function(e) {
+pvImage.src = e.target.result
+pvImage.style.display = 'block'
+document.getElementById('previewBox').style.display = 'block'
+document.getElementById('previewImg').src = e.target.result
+}
+reader.readAsDataURL(file)
+} else {
+pvImage.style.display = 'none'
+document.getElementById('previewBox').style.display = 'none'
+}
+})
+
+
+// inicializa a prévia
+updatePreview()
+</script>
+</body>
+</html>

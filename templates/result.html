@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pedido enviado</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<main class="card">
+<h1>Pedido pronto</h1>
+<h2>Para: {{ nome or '—' }}</h2>
+<p><strong>Tom:</strong> {{ tom }}</p>
+<div class="message">{{ mensagem or '—' }}</div>
+
+
+{% if imagem_url %}
+<div class="sent-image">
+<h3>Imagem anexada:</h3>
+<img src="{{ imagem_url }}" alt="Imagem enviada" />
+</div>
+{% endif %}
+
+
+<p class="note">Se quiser, copie o link desta página ou baixe a imagem acima para enviar por outro app.</p>
+
+
+<a href="/" class="btn">Voltar e editar</a>
+</main>
+</body>
+</html>
